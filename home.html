@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central de Dashboards · Grupo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #f5f4f0; --surface: #ffffff; --surface2: #f0efe9; --surface3: #eae9e3;
+  --border: rgba(0,0,0,0.08); --border-md: rgba(0,0,0,0.13);
+  --text: #1a1917; --text-muted: #6b6963; --text-hint: #a09d98;
+  --radius: 12px; --radius-sm: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  --green: #1D9E75; --blue: #3266ad;
+}
+body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* ── TOPBAR ── */
+.topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 56px; position: sticky; top: 0; z-index: 100; }
+.topbar-left { display: flex; align-items: center; gap: 12px; }
+.topbar-logo { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #1a1917, #3a3835); display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; color: #fff; }
+.topbar-title { font-size: 14px; font-weight: 500; }
+.topbar-sub { font-size: 12px; color: var(--text-muted); }
+.status-pill { display: flex; align-items: center; gap: 7px; background: var(--surface2); border: 1px solid var(--border); border-radius: 20px; padding: 5px 14px; font-size: 12px; color: var(--text-muted); font-family: 'DM Mono', monospace; }
+.sdot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.35} }
+
+/* ── HERO ── */
+.hero { max-width: 1100px; margin: 0 auto; padding: 3.5rem 2rem 2.5rem; }
+.hero-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-hint); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.hero-eyebrow::before { content: ''; display: inline-block; width: 20px; height: 1px; background: var(--text-hint); }
+.hero-title { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 600; line-height: 1.15; color: var(--text); margin-bottom: 14px; letter-spacing: -0.02em; }
+.hero-desc { font-size: 14px; color: var(--text-muted); max-width: 480px; line-height: 1.7; font-weight: 300; }
+.hero-divider { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0 0; }
+
+/* ── CARDS GRID ── */
+.cards-section { max-width: 1100px; margin: 0 auto; padding: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media(max-width: 700px) { .cards-section { grid-template-columns: 1fr; } }
+
+/* ── CARD ── */
+.dash-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s; }
+.dash-card:hover { box-shadow: var(--shadow-md); border-color: var(--border-md); transform: translateY(-2px); }
+.card-accent { height: 3px; }
+.card-accent-lp { background: linear-gradient(90deg, #3266ad, #7F77DD); }
+.card-accent-cp { background: linear-gradient(90deg, #D85A30, #BA7517); }
+.card-inner { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+.card-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem; }
+.card-logo { width: 40px; height: 40px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 500; color: #fff; flex-shrink: 0; }
+.card-logo-lp { background: linear-gradient(135deg, #3266ad, #7F77DD); }
+.card-logo-cp { background: linear-gradient(135deg, #D85A30, #BA7517); }
+.card-tag { font-size: 10px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; padding: 3px 9px; border-radius: 20px; }
+.tag-lp { background: rgba(50,102,173,0.08); color: #3266ad; border: 1px solid rgba(50,102,173,0.15); }
+.tag-cp { background: rgba(216,90,48,0.08); color: #D85A30; border: 1px solid rgba(216,90,48,0.15); }
+.card-title { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 4px; }
+.card-subtitle { font-size: 12px; color: var(--text-muted); margin-bottom: 14px; }
+.card-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; font-weight: 300; flex: 1; margin-bottom: 1.25rem; }
+
+/* trilha pills */
+.card-trilhas { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 1.25rem; }
+.trilha-pill { font-size: 10px; font-weight: 500; letter-spacing: 0.04em; padding: 2px 8px; border-radius: 20px; background: var(--surface2); color: var(--text-muted); border: 1px solid var(--border); }
+
+/* stats row */
+.card-stats { display: flex; gap: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 1.25rem; }
+.cstat { flex: 1; padding: 10px 12px; text-align: center; border-right: 1px solid var(--border); }
+.cstat:last-child { border-right: none; }
+.cstat-n { font-family: 'DM Mono', monospace; font-size: 18px; font-weight: 500; color: var(--text); line-height: 1; }
+.cstat-l { font-size: 10px; color: var(--text-hint); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 3px; }
+
+/* CTA */
+.card-cta { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; padding: 9px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-md); background: var(--surface2); color: var(--text); text-decoration: none; transition: background 0.15s, border-color 0.15s; align-self: flex-start; }
+.card-cta:hover { background: var(--surface3); border-color: rgba(0,0,0,0.2); }
+.cta-arrow { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text-hint); transition: transform 0.15s; }
+.dash-card:hover .cta-arrow { transform: translateX(3px); }
+
+/* ── BOTTOM INFO ── */
+.info-section { max-width: 1100px; margin: 0 auto; padding: 0 2rem 1rem; display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+@media(max-width:700px){ .info-section { grid-template-columns: 1fr; } }
+.info-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; box-shadow: var(--shadow); }
+.info-label { font-size: 10px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-hint); margin-bottom: 5px; }
+.info-value { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+.info-value code { font-family: 'DM Mono', monospace; font-size: 11px; background: var(--surface2); padding: 1px 5px; border-radius: 4px; color: var(--text-muted); }
+
+/* ── FOOTER ── */
+footer { border-top: 1px solid var(--border); padding: 1.25rem 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.footer-left { font-size: 11px; color: var(--text-hint); font-family: 'DM Mono', monospace; }
+.footer-links { display: flex; gap: 16px; }
+.footer-link { font-size: 11px; color: var(--text-hint); text-decoration: none; font-family: 'DM Mono', monospace; transition: color 0.15s; }
+.footer-link:hover { color: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-logo">G</div>
+    <div>
+      <div class="topbar-title">Central de Dashboards</div>
+      <div class="topbar-sub">Grupo · Sistemas Internos</div>
+    </div>
+  </div>
+  <div class="status-pill">
+    <span class="sdot" style="animation:blink 2.5s ease infinite"></span>
+    <span id="statusLbl">Firebase Online</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Painel de Controle</div>
+  <h1 class="hero-title">Acompanhamento executivo<br>dos planos de ação</h1>
+  <p class="hero-desc">Selecione o dashboard que deseja acessar. Todos os dados são sincronizados em tempo real via Firebase Realtime Database.</p>
+  <hr class="hero-divider"/>
+</div>
+
+<div class="cards-section">
+
+  <!-- LIFEPASS -->
+  <a class="dash-card" href="./lp-dashboard.html" target="_blank">
+    <div class="card-accent card-accent-lp"></div>
+    <div class="card-inner">
+      <div class="card-header">
+        <div class="card-logo card-logo-lp">LP</div>
+        <span class="card-tag tag-lp">Hub B2B</span>
+      </div>
+      <div class="card-title">Lifepass</div>
+      <div class="card-subtitle">Plano de Ação Executivo · B2B</div>
+      <p class="card-desc">Acompanhamento das 6 trilhas de trabalho do Hub de Benefícios B2B. Visualize o progresso por fase, marque itens concluídos e consulte o histórico completo de atualizações.</p>
+      <div class="card-trilhas">
+        <span class="trilha-pill">C&amp;J</span>
+        <span class="trilha-pill">P&amp;D</span>
+        <span class="trilha-pill">D&amp;I</span>
+        <span class="trilha-pill">L&amp;C</span>
+        <span class="trilha-pill">A&amp;S</span>
+        <span class="trilha-pill">M&amp;A</span>
+      </div>
+      <div class="card-stats">
+        <div class="cstat"><div class="cstat-n">6</div><div class="cstat-l">Trilhas</div></div>
+        <div class="cstat"><div class="cstat-n">3</div><div class="cstat-l">Fases</div></div>
+        <div class="cstat"><div class="cstat-n">57</div><div class="cstat-l">Itens</div></div>
+        <div class="cstat"><div class="cstat-n">∞</div><div class="cstat-l">Histórico</div></div>
+      </div>
+      <span class="card-cta">Acessar dashboard <span class="cta-arrow">→</span></span>
+    </div>
+  </a>
+
+  <!-- CONVÊNIO DO POVO -->
+  <a class="dash-card" href="./cp-dashboard.html" target="_blank">
+    <div class="card-accent card-accent-cp"></div>
+    <div class="card-inner">
+      <div class="card-header">
+        <div class="card-logo card-logo-cp">CP</div>
+        <span class="card-tag tag-cp">Hub B2C</span>
+      </div>
+      <div class="card-title">Convênio do Povo</div>
+      <div class="card-subtitle">Plano de Ação Executivo · B2C</div>
+      <p class="card-desc">Acompanhamento das 6 trilhas de trabalho do Hub de Benefícios B2C. Visualize o progresso por fase, marque itens concluídos e consulte o histórico completo de atualizações.</p>
+      <div class="card-trilhas">
+        <span class="trilha-pill">C&amp;J</span>
+        <span class="trilha-pill">P&amp;D</span>
+        <span class="trilha-pill">D&amp;I</span>
+        <span class="trilha-pill">L&amp;C</span>
+        <span class="trilha-pill">A&amp;S</span>
+        <span class="trilha-pill">M&amp;A</span>
+      </div>
+      <div class="card-stats">
+        <div class="cstat"><div class="cstat-n">6</div><div class="cstat-l">Trilhas</div></div>
+        <div class="cstat"><div class="cstat-n">3</div><div class="cstat-l">Fases</div></div>
+        <div class="cstat"><div class="cstat-n">57</div><div class="cstat-l">Itens</div></div>
+        <div class="cstat"><div class="cstat-n">∞</div><div class="cstat-l">Histórico</div></div>
+      </div>
+      <span class="card-cta">Acessar dashboard <span class="cta-arrow">→</span></span>
+    </div>
+  </a>
+
+</div>
+
+<div class="info-section">
+  <div class="info-card">
+    <div class="info-label">Firebase Project</div>
+    <div class="info-value"><code>lifepass-dashboard</code><br>Realtime Database ativo</div>
+  </div>
+  <div class="info-card">
+    <div class="info-label">Paths no banco</div>
+    <div class="info-value"><code>lifepass/estado</code> · LP<br><code>convenio_do_povo/estado</code> · CP</div>
+  </div>
+  <div class="info-card">
+    <div class="info-label">Deploy</div>
+    <div class="info-value">Coloque os 3 arquivos na pasta e rode <code>firebase deploy</code></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-left">© 2025 Grupo · Sistemas Internos</div>
+  <div class="footer-links">
+    <a class="footer-link" href="https://console.firebase.google.com/project/lifepass-dashboard" target="_blank">Firebase Console</a>
+    <a class="footer-link" href="https://firebase.google.com/docs/database" target="_blank">RTDB Docs</a>
+    <a class="footer-link" href="https://firebase.google.com/docs/hosting" target="_blank">Hosting Docs</a>
+  </div>
+</footer>
+
+<script>
+// Check RTDB status
+fetch('https://lifepass-dashboard-default-rtdb.firebaseio.com/.json?shallow=true')
+  .then(r => {
+    const lbl = document.getElementById('statusLbl');
+    const dot = lbl.previousElementSibling;
+    if (r.ok || r.status === 401 || r.status === 403) {
+      lbl.textContent = 'Firebase Online';
+    } else {
+      lbl.textContent = 'Firebase – verificar';
+      dot.style.background = '#BA7517';
+      dot.style.animation = 'none';
+    }
+  })
+  .catch(() => {
+    const lbl = document.getElementById('statusLbl');
+    lbl.textContent = 'Sem conexão';
+    lbl.previousElementSibling.style.background = '#a09d98';
+    lbl.previousElementSibling.style.animation = 'none';
+  });
+</script>
+</body>
+</html>
